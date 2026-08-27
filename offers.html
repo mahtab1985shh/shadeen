@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>پیشنهادات شادین</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="offers-page">
+  <header class="offers-header">
+    <div class="compact-header-controls">
+      <select class="language-select" id="language-select" aria-label="انتخاب زبان" onchange="window.shadinToggleLanguage?.(event)"><option value="fa" selected>فارسی</option><option value="en">English</option></select>
+      <div class="popover-wrap city-wrap">
+        <button class="location-button" id="city-button"><span class="location-pin">⌖</span> <span id="selected-city">تهران</span> <span>⌄</span></button>
+        <div class="header-popover city-popover" id="city-popover"><strong data-i18n="chooseCity">انتخاب شهر</strong><button data-city="تهران">تهران <span>✓</span></button><button data-city="کیش">کیش</button><button data-city="مشهد">مشهد</button><button data-city="شیراز">شیراز</button><button data-city="اصفهان">اصفهان</button></div>
+      </div>
+    </div>
+    <a class="offers-brand" href="index.html" aria-label="بازگشت به شادین"><img src="assets/shadin-logo-transparent.png" alt="لوگوی اصلی شادین" /><strong class="sr-logo-name">شادین</strong></a>
+    <div class="category-navigation" id="category-navigation"><nav class="category-tabs" aria-label="دسته‌بندی پیشنهادات">
+      <button class="category-tab active" data-category="food"><b>♨</b><span>غذا و نوشیدنی</span></button>
+      <button class="category-tab" data-category="experience"><b>✦</b><span>تجربه‌ها</span></button>
+      <button class="category-tab" data-category="family"><b>♧</b><span>کودک و خانواده</span></button>
+      <button class="category-tab" data-category="beauty"><b>❀</b><span>زیبایی و سلامت</span></button>
+      <button class="category-tab" data-category="fitness"><b>⌁</b><span>ورزش و تناسب اندام</span></button>
+      <button class="category-tab" data-category="travel"><b>▣</b><span>سفر و اقامت</span></button>
+    </nav><nav class="subcategory-dropdown" id="subcategory-tabs" aria-label="زیر دسته‌بندی‌ها"><button class="subcategory-close" id="subcategory-close" type="button" aria-label="بازگشت">→</button><div class="subcategory-copy"><strong id="subcategory-title"></strong><span>انتخاب زیر‌دسته</span></div><div class="subcategory-options" id="subcategory-options"></div></nav></div>
+    <label class="global-search"><input type="search" id="global-merchant-search" placeholder="جستجو بین مجموعه‌ها و پیشنهادها" /><span>⌕</span></label>
+    <div class="offers-header-actions header-icons">
+      <button class="free-subscribe-button" id="free-subscribe-button" type="button">اشتراک رایگان</button>
+      <div class="popover-wrap profile-wrap"><button class="account-header" id="profile-button" aria-label="حساب کاربری"><small>حساب کاربری</small><span>⌄</span></button><div class="header-popover profile-popover" id="profile-popover"><div class="profile-summary"><b>مهمان شادین</b><span>برای ذخیره پیشنهادها وارد شوید</span></div><a href="#login">ورود یا ثبت‌نام</a><a href="#favorites">علاقه‌مندی‌های من</a><a href="#help">پشتیبانی</a></div></div>
+    </div>
+  </header>
+
+  <main class="offers-main">
+    <section class="campaign-banner category-campaign" id="category-campaign" aria-label="پیشنهادهای ویژه این هفته">
+      <img id="campaign-image" src="assets/banner-food.png" alt="پیشنهادهای ویژه غذا و نوشیدنی" />
+      <div class="campaign-shade"></div>
+      <div class="campaign-content"><span id="campaign-kicker">منتخب این هفته</span><h1 id="campaign-title">پیشنهادهای ویژه غذا و نوشیدنی</h1><p id="campaign-description">طعم‌های تازه و تجربه‌های خوشمزه را در بهترین مجموعه‌های شهر کشف کنید.</p><button id="campaign-action" type="button">مشاهده مجموعه‌ها ←</button></div>
+    </section>
+
+    <section class="discovery-panel">
+      <div class="discovery-primary">
+        <label class="offers-search"><input type="search" id="merchant-search" placeholder="جستجو بین مجموعه‌ها و پیشنهادها" /><span>⌕</span></label>
+        <select class="filter-select" id="area-filter" aria-label="محدوده مکانی"><option value="">⌖ محدوده مکانی</option><option>شمال</option><option>غرب</option><option>مرکز</option><option>شرق</option></select>
+        <button class="filter-button" id="category-filter-button">دسته‌بندی <span>⌄</span></button>
+        <button class="filter-button" id="favorites-filter-button" type="button">♡ علاقه‌مندی‌ها</button>
+        <button class="near-me-button" id="near-me-button" type="button">◎ اطراف من</button>
+        <select id="sort-filter" class="filter-select" aria-label="مرتب‌سازی"><option value="recommended">مرتب‌سازی: پیشنهادی</option><option value="rating">بالاترین امتیاز</option><option value="distance">نزدیک‌ترین</option><option value="newest">جدیدترین</option></select>
+        <div class="view-switch"><button class="active" id="list-view-button">☷ لیست</button><button id="map-view-button">⌖ نقشه</button></div>
+        <div class="result-tools compact-result-tools"><span><strong id="result-count">۶</strong> نتیجه</span></div>
+      </div>
+    </section>
+
+    <section class="merchant-section">
+      <div class="merchant-heading merchant-heading-ghost"><h2><span></span></h2></div>
+      <div class="merchant-grid" id="merchant-grid">
+        <article class="merchant-card" data-category="food" data-subcategory="iranian,cafe" data-city="تهران" data-area="غرب" data-neighborhood="سعادت‌آباد" data-rating="4.7" data-distance="2.4" data-name="کافه رستوران کاج سعادت آباد شهرک غرب ایرانی کافه"><div class="merchant-image"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=85" alt="فضای کافه رستوران کاج" /><button class="card-favorite">♡</button><span>تأیید شده</span></div><div class="merchant-info"><small>کافه و رستوران ایرانی</small><h3>کافه رستوران کاج</h3><div class="rating">★ ۴٫۷ <span>(۳۸۲ نظر)</span></div><p>⌖ تهران، سعادت‌آباد و شهرک غرب</p><a href="#merchant-kaj">مشاهده پیشنهادها ←</a></div></article>
+        <article class="merchant-card" data-category="food" data-subcategory="international,restaurant" data-city="تهران" data-area="شمال" data-neighborhood="زعفرانیه" data-rating="4.6" data-distance="3.1" data-name="رستوران ویونا شمال تهران فرنگی"><div class="merchant-image"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85" alt="فضای رستوران ویونا" /><button class="card-favorite">♡</button><span>تأیید شده</span></div><div class="merchant-info"><small>رستوران فرنگی</small><h3>رستوران ویونا</h3><div class="rating">★ ۴٫۶ <span>(۲۷۱ نظر)</span></div><p>▦ ۳ شعبه در شمال تهران</p><a href="#merchant-viona">مشاهده پیشنهادها ←</a></div></article>
+        <article class="merchant-card" data-category="fitness" data-subcategory="gym,crossfit" data-city="تهران" data-area="شمال" data-neighborhood="ولنجک" data-rating="4.8" data-distance="1.2" data-name="باشگاه ورزشی انرژی بدنسازی کراس فیت"><div class="merchant-image"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1100&q=85" alt="باشگاه ورزشی انرژی" /><button class="card-favorite">♡</button><span>تأیید شده</span></div><div class="merchant-info"><small>تناسب اندام</small><h3>باشگاه ورزشی انرژی</h3><div class="rating">★ ۴٫۸ <span>(۲۹۶ نظر)</span></div><p>⌖ ۱٫۲ کیلومتر از شما</p><a href="#merchant-energy">مشاهده پیشنهادها ←</a></div></article>
+        <article class="merchant-card" data-category="beauty" data-subcategory="spa,massage" data-city="تهران" data-area="شمال" data-neighborhood="ولنجک" data-rating="4.9" data-distance="1.8" data-name="اسپا آرامش ولنجک ماساژ زیبایی"><div class="merchant-image"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1100&q=85" alt="اسپا آرامش" /><button class="card-favorite">♡</button><span>تأیید شده</span></div><div class="merchant-info"><small>اسپا و ماساژ</small><h3>اسپا آرامش</h3><div class="rating">★ ۴٫۹ <span>(۱۸۴ نظر)</span></div><p>⌖ تهران، ولنجک و زعفرانیه</p><a href="#merchant-aramesh">مشاهده پیشنهادها ←</a></div></article>
+        <article class="merchant-card" data-category="travel" data-subcategory="hotel,island" data-city="کیش" data-area="مرکز" data-neighborhood="مرکز شهر" data-rating="4.7" data-distance="5.8" data-name="هتل ساحلی هما کیش سفر اقامت"><div class="merchant-image"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1100&q=85" alt="ساحل و سفر" /><button class="card-favorite">♡</button><span>تأیید شده</span></div><div class="merchant-info"><small>سفر و اقامت</small><h3>هتل ساحلی هما</h3><div class="rating">★ ۴٫۷ <span>(۴۱۲ نظر)</span></div><p>⌖ جزیره کیش</p><a href="#merchant-homa">مشاهده پیشنهادها ←</a></div></article>
+        <article class="merchant-card" data-category="family" data-subcategory="playground,cinema" data-city="تهران" data-area="غرب" data-neighborhood="سعادت‌آباد" data-rating="4.5" data-distance="4.2" data-name="شهربازی فان تایم کودک کوروش تفریح خانواده"><div class="merchant-image"><img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1100&q=85" alt="سرگرمی کودکان" /><button class="card-favorite">♡</button><span>تأیید شده</span></div><div class="merchant-info"><small>کودک و خانواده</small><h3>فان‌تایم کودک</h3><div class="rating">★ ۴٫۵ <span>(۲۰۸ نظر)</span></div><p>⌖ تهران، مجتمع کوروش</p><a href="#merchant-funtime">مشاهده پیشنهادها ←</a></div></article>
+        <article class="merchant-card" data-category="food" data-subcategory="fastfood" data-city="تهران" data-area="مرکز" data-neighborhood="مرکز شهر" data-rating="4.4" data-distance="2.1" data-name="برگر استیشن فست فود تهران"><div class="merchant-image"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=85" alt="برگر استیشن" /><button class="card-favorite">♡</button><span>تأیید شده</span></div><div class="merchant-info"><small>فست‌فود</small><h3>برگر استیشن</h3><div class="rating">★ ۴٫۴ <span>(۱۹۳ نظر)</span></div><p>⌖ تهران، مرکز شهر</p><a href="#merchant-burger">مشاهده پیشنهادها ←</a></div></article>
+        <article class="merchant-card" data-category="experience" data-subcategory="adventure,escape" data-city="تهران" data-area="غرب" data-neighborhood="سعادت‌آباد" data-rating="4.8" data-distance="3.6" data-name="اتاق فرار راز شب تجربه هیجان"><div class="merchant-image"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1100&q=85" alt="تجربه راز شب" /><button class="card-favorite">♡</button><span>تأیید شده</span></div><div class="merchant-info"><small>تفریح و تجربه</small><h3>مجموعه راز شب</h3><div class="rating">★ ۴٫۸ <span>(۲۴۱ نظر)</span></div><p>⌖ تهران، غرب</p><a href="#merchant-raz">مشاهده پیشنهادها ←</a></div></article>
+      </div>
+      <div class="empty-results" id="empty-results"><b>نتیجه‌ای پیدا نشد</b><span>فیلترها یا عبارت جست‌وجو را تغییر دهید.</span><button id="reset-results">نمایش همه مجموعه‌ها</button></div>
+      <section class="map-results" id="map-results" hidden>
+        <div class="merchant-map" id="merchant-map" aria-label="نقشه مجموعه‌های شادین"></div>
+        <article class="map-merchant-summary" id="map-merchant-summary">
+          <img id="map-summary-image" src="" alt="" />
+          <div><small id="map-summary-category">مجموعه‌های شادین</small><h3 id="map-summary-name">یک مجموعه را روی نقشه انتخاب کنید</h3><p id="map-summary-location">با کلیک روی Marker، اطلاعات خلاصه اینجا نمایش داده می‌شود.</p><div id="map-summary-rating"></div></div>
+          <a id="map-summary-link" href="https://maps.google.com" target="_blank" rel="noopener">نمایش در Google Maps ←</a>
+        </article>
+      </section>
+    </section>
+  </main>
+  <div class="location-toast" id="location-toast" role="status"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>
