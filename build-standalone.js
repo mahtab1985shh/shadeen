@@ -7,7 +7,7 @@ const dataUrl=(name,type)=>`data:${type};base64,${fs.readFileSync(path.join(root
 const logo=dataUrl('assets/shadin-logo-transparent.png','image/png');
 const video=dataUrl('assets/shadin-hero.mp4','video/mp4');
 const offerReference=dataUrl('assets/offers-reference.png','image/png');
-let home=bodyOf(read('index.html'))
+let home=bodyOf(read('home-source.html'))
   .replaceAll('assets/shadin-logo-transparent.png',logo)
   .replaceAll('assets/shadin-hero.mp4',video)
   .replaceAll('href="offers.html"','href="#offers" onclick="document.getElementById(\'standalone-home\').hidden=true;document.getElementById(\'standalone-offers\').hidden=false;document.body.classList.add(\'offers-page\')"')
@@ -27,7 +27,7 @@ const mobileNav=`<nav class="mobile-bottom-nav" aria-label="منوی اصلی م
   <button type="button" data-mobile-action="near" aria-label="اطراف شما"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2V5M12 19v3M2 12h3M19 12h3"/></svg><span data-mobile-label="near">اطراف شما</span></button>
   <button type="button" data-mobile-action="favorites" aria-label="علاقه‌مندی‌ها"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-mobile-label="favorites">علاقه‌مندی‌ها</span></button>
   <button type="button" data-mobile-action="account" aria-label="حساب کاربری"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.4 3.3-7 8-7s7.3 2.6 8 7"/></svg><span data-mobile-label="account">حساب کاربری</span></button>
-</nav><aside class="mobile-account-sheet" aria-hidden="true"><button class="mobile-sheet-close" type="button" aria-label="بازگشت">›</button><strong>مهمان شادین</strong><span>مهمان</span><a class="mobile-login-link" href="#login">ورود</a><a class="mobile-signup-link" href="#signup">ثبت‌نام</a><a class="mobile-member-link" href="#complete-profile" hidden>پروفایل</a><a class="mobile-member-link" href="#usage-history" hidden>تاریخچه استفاده</a><a class="mobile-member-link" href="#members" hidden>مدیریت اعضا</a><a class="mobile-member-link" href="#settings" hidden>تنظیمات</a><a href="#help">پشتیبانی</a></aside><div class="mobile-sheet-backdrop"></div>`;
+</nav><aside class="mobile-account-sheet" aria-hidden="true"><button class="mobile-sheet-close" type="button" aria-label="بازگشت">›</button><strong>مهمان شادین</strong><span>مهمان</span><a class="mobile-login-link" href="#login">ورود</a><a class="mobile-signup-link" href="#signup">ثبت‌نام</a><a class="mobile-member-link" href="#complete-profile" hidden>پروفایل</a><a class="mobile-member-link" href="#usage-history" hidden>تاریخچه استفاده</a><a class="mobile-member-link" href="#members" hidden>مدیریت اعضا</a><a class="mobile-member-link" href="#settings" hidden>تنظیمات</a><a class="mobile-subscriptions-link" href="#plans">اشتراک‌های شادین</a><a href="#help">پشتیبانی</a></aside><div class="mobile-sheet-backdrop"></div>`;
 const authView=`<section class="auth-view" id="auth-view" aria-hidden="true">
   <button class="auth-close" type="button" aria-label="بازگشت">›</button>
   <div class="auth-shell">
@@ -172,3 +172,4 @@ document.querySelector('#language-select')?.addEventListener('change',()=>setTim
 renderStandaloneRoute();`;
 const output=`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061b46"><title>شادین | صفحه اصلی و پیشنهادات</title><meta name="description" content="شادین؛ تجربه‌های خاص و مجموعه‌های منتخب"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><style>${css}\n[hidden]{display:none!important}</style></head><body><div id="standalone-home">${home}</div><div id="standalone-offers" hidden>${offers}</div>${plansView}${mobileNav}${authView}${supportView}${profileView}${usageHistoryView}${membersView}${settingsView}<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script>${js}\n${routing}</script></body></html>`;
 fs.writeFileSync(path.join(root,'shadin-complete.html'),output);
+fs.writeFileSync(path.join(root,'index.html'),output);
