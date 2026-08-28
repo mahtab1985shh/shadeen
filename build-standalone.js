@@ -20,7 +20,7 @@ let offers=bodyOf(read('offers.html'))
 offers='<i id="offers" class="offers-route-target" aria-hidden="true"></i>'+offers;
 let appJs=read('script.js');
 ['food','experience','family','beauty','fitness','travel'].forEach(slug=>{appJs=appJs.replaceAll(`assets/banner-${slug}.png`,dataUrl(`assets/banner-${slug}.png`,'image/png'))});
-const css=read('styles.css');
+const css=read('styles.css')+read('merchant-gallery.css');
 const js=appJs;
 const merchantDetailView=read('merchant-detail.html').replaceAll('assets/shadin-hero.mp4',video);
 const mobileNav=merchantDetailView+`<nav class="mobile-bottom-nav" aria-label="منوی اصلی موبایل">
