@@ -22,7 +22,8 @@ let appJs=read('script.js');
 ['food','experience','family','beauty','fitness','travel'].forEach(slug=>{appJs=appJs.replaceAll(`assets/banner-${slug}.png`,dataUrl(`assets/banner-${slug}.png`,'image/png'))});
 const css=read('styles.css');
 const js=appJs;
-const mobileNav=`<nav class="mobile-bottom-nav" aria-label="منوی اصلی موبایل">
+const merchantDetailView=read('merchant-detail.html').replaceAll('assets/shadin-hero.mp4',video);
+const mobileNav=merchantDetailView+`<nav class="mobile-bottom-nav" aria-label="منوی اصلی موبایل">
   <button type="button" data-mobile-action="home" class="active" aria-label="خانه"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-mobile-label="home">خانه</span></button>
   <button type="button" data-mobile-action="near" aria-label="اطراف شما"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2V5M12 19v3M2 12h3M19 12h3"/></svg><span data-mobile-label="near">اطراف شما</span></button>
   <button type="button" data-mobile-action="favorites" aria-label="علاقه‌مندی‌ها"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-mobile-label="favorites">علاقه‌مندی‌ها</span></button>
@@ -70,6 +71,7 @@ const profileCompletionView=document.querySelector('#profile-completion-view');
 const usageHistoryView=document.querySelector('#usage-history-view');
 const membersView=document.querySelector('#members-view');
 const settingsView=document.querySelector('#settings-view');
+const merchantDetailViewNode=document.querySelector('#merchant-detail-view');
 const plansPage=document.querySelector('#plans-page');
 window.addEventListener('hashchange',renderStandaloneRoute);renderStandaloneRoute();
 const planValue=plansPage.querySelector('.plan-value');planValue.remove();
@@ -107,7 +109,7 @@ const settingsLink=document.createElement('a');settingsLink.href='#settings';set
 const signupLink=document.createElement('a');signupLink.href='#signup';signupLink.className='signup-account-link';signupLink.textContent='ثبت‌نام';document.querySelector('.profile-popover a[href="#login"]')?.insertAdjacentElement('afterend',signupLink);
 function setMobileActive(action){document.querySelectorAll('.mobile-bottom-nav [data-mobile-action]').forEach(button=>button.classList.toggle('active',button.dataset.mobileAction===action))}
 function closeMobileSheet(){mobileSheet.classList.remove('open');mobileBackdrop.classList.remove('open');mobileSheet.setAttribute('aria-hidden','true')}
-function resetInternalPages(){[authView,supportView,profileCompletionView,usageHistoryView,membersView,settingsView].forEach(view=>{view.classList.remove('open');view.setAttribute('aria-hidden','true')});document.body.classList.remove('auth-open','support-open','profile-completion-open','usage-history-open','members-open','settings-open')}
+function resetInternalPages(){[authView,supportView,profileCompletionView,usageHistoryView,membersView,settingsView,merchantDetailViewNode].forEach(view=>{view?.classList.remove('open');view?.setAttribute('aria-hidden','true')});document.querySelector('#merchant-vibe-video')?.pause();document.body.classList.remove('auth-open','support-open','profile-completion-open','usage-history-open','members-open','settings-open','merchant-detail-open')}
 function renderStandaloneRoute(){const showPlans=location.hash.startsWith('#plans'),showOffers=location.hash.startsWith('#offers'),showAppHeader=showOffers||showPlans;homeView.hidden=showAppHeader;offersView.hidden=!showAppHeader;plansPage.hidden=!showPlans;document.body.classList.toggle('offers-page',showAppHeader);document.body.classList.toggle('plans-route',showPlans);document.querySelector('.mobile-bottom-nav').hidden=showPlans;if(!showOffers&&!showPlans)setMobileActive('home');window.scrollTo(0,0)}
 document.addEventListener('click',event=>{const link=event.target.closest('a');if(!link)return;if(link.getAttribute('href')==='#offers'){event.preventDefault();resetInternalPages();location.hash='offers';renderStandaloneRoute()}if(link.getAttribute('href')==='#home'){event.preventDefault();resetInternalPages();location.hash='home';renderStandaloneRoute()}if(link.getAttribute('href')==='#plans'){event.preventDefault();resetInternalPages();location.hash='plans';renderStandaloneRoute()}});
 document.querySelector('#free-subscribe-button')?.addEventListener('click',()=>{resetInternalPages();location.hash='plans';renderStandaloneRoute()});document.querySelector('.activate-free-plan').addEventListener('click',()=>{});
